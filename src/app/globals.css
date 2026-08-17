@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display:
+    var(--font-switzer), Aeonik, Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@theme {
+  --font-display2:
+    var(--font2), Aeonik, Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@theme {
+  --font-display3:
+    var(--font3), Aeonik, Inter, "Helvetica Neue", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+}
+
+@media (pointer: fine) {
+  body, a, button, .cursor-pointer {
+    cursor: none !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
