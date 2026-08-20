@@ -39,6 +39,14 @@ const Process = () => {
   const dotRefs = useRef([]);
   const progressLineRef = useRef(null);
 
+  // Fix: disable browser scroll restoration so reload always starts at top
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, []);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       const items = itemRefs.current;
@@ -191,7 +199,7 @@ const Process = () => {
   return (
     <div
       ref={wrapperRef}
-      className="relative w-full bg-black font-display2 py-24"
+      className="relative w-full bg-black font-display py-24"
       style={{ height: `${steps.length * 100}vh` }}
     >
       <div
@@ -201,18 +209,18 @@ const Process = () => {
         {/* Ambient background — radial glow + subtle grid */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 45%, rgba(255,69,0,0.10), transparent 70%)",
-          }}
+          // style={{
+          //   background:
+          //     "radial-gradient(ellipse 80% 60% at 50% 45%, rgba(255,69,0,0.10), transparent 70%)",
+          // }}
         />
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
+          // style={{
+          //   backgroundImage:
+          //     "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+          //   backgroundSize: "60px 60px",
+          // }}
         />
         {/* Vignette so edges stay dark and center pops */}
         <div
@@ -267,10 +275,10 @@ const Process = () => {
                 {/* glow behind title */}
                 <div
                   className="step-glow absolute inset-0 blur-3xl opacity-0 pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,69,0,0.35), transparent 70%)",
-                  }}
+                  // style={{
+                  //   background:
+                  //     "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,69,0,0.35), transparent 70%)",
+                  // }}
                 />
 
                 {/* [ID] + Title */}
@@ -278,9 +286,9 @@ const Process = () => {
                   <span className="step-id absolute left-0 text-[#ff4500] text-lg md:text-2xl font-mono tracking-widest z-10">
                     [{step.id}]
                   </span>
-                  <h1 className="step-title relative w-full text-[18vw] md:text-[15vw] tracking-wider leading-none uppercase text-white font-bold text-center">
+                  <h2 className="step-title relative w-full text-[18vw] md:text-[15vw] tracking-tighter leading-none uppercase text-white font-bold text-center">
                     {step.title}
-                  </h1>
+                  </h2>
                 </div>
 
                 {/* animated underline accent */}

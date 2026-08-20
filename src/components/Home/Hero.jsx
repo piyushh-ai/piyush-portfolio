@@ -164,7 +164,7 @@ const Hero = () => {
               alt="Piyush Sirolia"
               objectPosition="center top"
             />
-            <h1
+            <p
               className="font-bold tracking-wider font-display3
                          text-[clamp(2.4rem,7vw,6.2rem)] leading-[0.92] text-[#ff4D00]"
             >
@@ -172,31 +172,31 @@ const Hero = () => {
               <span className="text-white font-display2 font-normal">
                 FEEL.
               </span>
-            </h1>
+            </p>
           </div>
 
           {/* Line 3 — from LEFT */}
-          <h1
+          <p
             ref={line3Ref}
             className="tracking-wider font-display2 text-white
                        text-[clamp(2.4rem,7vw,6.2rem)] leading-[0.92]"
           >
             I BUILD WHAT
-          </h1>
+          </p>
 
           {/* Line 4 — from RIGHT */}
           <div
             ref={line4Ref}
             className="flex flex-wrap items-center gap-4 md:gap-5 mt-1 pl-30"
           >
-            <h1
+            <p
               className="font-bold tracking-wider font-display3
                          text-[clamp(2.4rem,7vw,6.2rem)] leading-[0.92] text-[#ff4D00]
                          md:ml-20 lg:ml-28"
             >
               PEOPLE{" "}
               <span className="text-white font-display2 font-normal">USE.</span>
-            </h1>
+            </p>
             <PhotoPill
               src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bGFwdG9wfGVufDB8fDB8fHww"
               alt="Working on a laptop"

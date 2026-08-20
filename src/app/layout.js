@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
@@ -43,6 +44,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`h-full antialiased ${switzer.variable} ${font2.variable} ${font3.variable}`}>
       <body className="bg-[#080808] overflow-x-hidden" suppressHydrationWarning>
+        {/* Disable browser scroll restoration before React hydrates */}
+        <Script id="scroll-restore" strategy="beforeInteractive">
+          {`history.scrollRestoration = 'manual';`}
+        </Script>
         <Providers>
           {" "}
           <Navbar />
