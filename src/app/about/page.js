@@ -5,9 +5,13 @@ import CurrentlySection from "@/components/About/CurrentlySection";
 import Footer from "@/components/Home/Footer";
 
 export const metadata = {
-  title: "About — Piyush Sirolia",
-  description:
-    "Full-stack developer and Generative AI enthusiast. How I think, what I build, and what I'm doing right now.",
+  title: "About",
+  description: "Learn more about Piyush Sirolia, an AI-powered fullstack developer. Discover my principles, skills, and background.",
+  openGraph: {
+    title: "About | Piyush Sirolia",
+    description: "Learn more about Piyush Sirolia, an AI-powered fullstack developer.",
+    url: "https://piyushsirolia.vercel.app/about",
+  },
 };
 
 export default function AboutPage() {
