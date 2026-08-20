@@ -39,14 +39,6 @@ const Process = () => {
   const dotRefs = useRef([]);
   const progressLineRef = useRef(null);
 
-  // Fix: disable browser scroll restoration so reload always starts at top
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.history.scrollRestoration = "manual";
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
-  }, []);
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       const items = itemRefs.current;

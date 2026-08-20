@@ -226,17 +226,21 @@ const ProjectHome = () => {
               </h3>
               {/* Tags row */}
               <div className="flex flex-wrap gap-2 mb-4">
-                {displayedProjects[activeProject ?? 0]?.tags.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[8px] uppercase tracking-[0.2em] text-white/60 border border-white/20 px-2 py-0.5 rounded-full backdrop-blur-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {displayedProjects[activeProject ?? 0]?.tags
+                  .slice(0, 4)
+                  .map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[8px] uppercase tracking-[0.2em] text-white/60 border border-white/20 px-2 py-0.5 rounded-full backdrop-blur-sm"
+                    >
+                      {tag}
+                    </span>
+                  ))}
               </div>
               {/* View detail CTA */}
-              <Magnetic href={`/projects/${displayedProjects[activeProject ?? 0]?.id}`}>
+              <Magnetic
+                href={`/projects/${displayedProjects[activeProject ?? 0]?.id}`}
+              >
                 <Link
                   href={`/projects/${displayedProjects[activeProject ?? 0]?.id}`}
                   className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.2em] group p-3"
@@ -281,23 +285,21 @@ const ProjectHome = () => {
                     <div className="flex items-baseline gap-6 md:gap-10">
                       <span
                         className={`font-mono text-[10px] md:text-xs tracking-[0.3em] transition-colors duration-300 ${
-                          activeProject === idx
-                            ? "text-white"
-                            : "text-white/20"
+                          activeProject === idx ? "text-white" : "text-white/20"
                         }`}
                       >
                         0{idx + 1}
                       </span>
                       <h3
-                          className={`font-display2 uppercase leading-none tracking-tight transition-all duration-500 ${
-                            activeProject === idx
-                              ? "text-white"
-                              : "text-white/40 group-hover:text-white/70"
-                          }`}
-                          style={{ fontSize: "clamp(1.8rem, 5vw, 4rem)" }}
-                        >
-                          {project.name}
-                        </h3>
+                        className={`font-display2 uppercase leading-none tracking-tight transition-all duration-500 ${
+                          activeProject === idx
+                            ? "text-white"
+                            : "text-white/40 group-hover:text-white/70"
+                        }`}
+                        style={{ fontSize: "clamp(1.8rem, 5vw, 4rem)" }}
+                      >
+                        {project.name}
+                      </h3>
                     </div>
 
                     {/* Tags + Arrow */}

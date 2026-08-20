@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Magnetic from "../common/Magnetic";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -217,21 +218,23 @@ const AboutHome = () => {
                 N.01 — Dev
               </div>
 
-              <div className="relative aspect-[4/5] md:aspect-auto md:h-[550px] lg:h-[600px] border border-[#111111]/15 overflow-hidden">
-                <div
-                  ref={imageRef}
-                  className="absolute inset-0 h-[126%] -top-[13%] will-change-transform"
-                >
-                  <Image
-                    src="/images/piyush.jpeg"
-                    alt="Piyush"
-                    fill
-                    className="object-cover"
-                  />
+              <Magnetic>
+                <div className="relative aspect-[4/5] md:aspect-auto md:h-[550px] lg:h-[600px] border border-[#111111]/15 overflow-hidden">
+                  <div
+                    ref={imageRef}
+                    className="absolute inset-0 h-[126%] -top-[13%] will-change-transform"
+                  >
+                    <Image
+                      src="/images/piyush.jpeg"
+                      alt="Piyush"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  {/* Accent overlay wash on hover */}
+                  <div className="absolute inset-0 bg-[#ff4D00] mix-blend-multiply opacity-0 group-hover:opacity-[0.12] transition-opacity duration-700 pointer-events-none" />
                 </div>
-                {/* Accent overlay wash on hover */}
-                <div className="absolute inset-0 bg-[#ff4D00] mix-blend-multiply opacity-0 group-hover:opacity-[0.12] transition-opacity duration-700 pointer-events-none" />
-              </div>
+              </Magnetic>
 
               {/* Spinning Badge — outline ring, lighter feel */}
               <div

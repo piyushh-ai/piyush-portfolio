@@ -43,7 +43,12 @@ const Stairs = (props) => {
       gsap.from(pageRef.current, {
         opacity: 0,
         delay: 1.3,
-        scale: 1.2,
+        onComplete: () => {
+          // Force GSAP to recalculate pin positions after the transition ends
+          import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+            ScrollTrigger.refresh();
+          });
+        }
       });
     },
     [currentPath],

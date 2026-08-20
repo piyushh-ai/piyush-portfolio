@@ -35,7 +35,10 @@
 }
 
 @media (pointer: fine) {
-  body, a, button, .cursor-pointer {
+  body,
+  a,
+  button,
+  .cursor-pointer {
     cursor: none !important;
   }
 }
